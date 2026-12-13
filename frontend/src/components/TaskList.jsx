@@ -14,6 +14,7 @@ export default function TaskList({tasks, loading, error}) {
   }
   const visible = Array.from({ length: 3 }, (_, i) => tasks[(index + i) % tasks.length]); 
   return (
+    <div>
     <ul>
       {visible.map((task,i) => (
         <li key={index + i}>
@@ -21,7 +22,12 @@ export default function TaskList({tasks, loading, error}) {
           <p>{task.description}</p>
         </li>
       ))}
-      <button onClick={() => setIndex((index + 1) % tasks.length)}>Next</button>        
+         
     </ul>
+    <button onClick={() => setIndex((index - 1 + tasks.length) % tasks.length)}>Previous</button>
+    <button onClick={() => setIndex((index + 1) % tasks.length)}>Next</button>     
+    </div>
   );
+   
+ 
 }
