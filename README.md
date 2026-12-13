@@ -1,12 +1,12 @@
 # Task Manager App
 
 ## Backend Setup
-1. cd backend
+1. cd task-manager/backend
 2. npm install
 3. npm start (runs on port 4000)
 
 ## Frontend Setup
-1. cd frontend
+1. cd task-manager/frontend
 2. npm install
 3. npm start (runs on port 3000)
 
