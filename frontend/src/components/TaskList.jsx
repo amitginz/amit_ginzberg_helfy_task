@@ -1,8 +1,10 @@
 // TaskList.jsx
+import '../styles/taskList.css'
 import React from 'react';
 // TaskList component to display a list of tasks with loading and error handling    
 export default function TaskList({tasks, loading, error}) {
     const [index, setIndex] = React.useState(0);
+    const [direction, setDirection] = React.useState(0);
   if (loading) {
     return <p>Loading tasks...</p>;
   }
@@ -15,17 +17,30 @@ export default function TaskList({tasks, loading, error}) {
   const visible = Array.from({ length: 3 }, (_, i) => tasks[(index + i) % tasks.length]); 
   return (
     <div>
-    <ul>
-      {visible.map((task,i) => (
-        <li key={index + i}>
-          <h2>{task.title}</h2>
-          <p>{task.description}</p>
-        </li>
-      ))}
-         
-    </ul>
-    <button onClick={() => setIndex((index - 1 + tasks.length) % tasks.length)}>Previous</button>
-    <button onClick={() => setIndex((index + 1) % tasks.length)}>Next</button>     
+      <ul className={`track ${direction}`} key={index}>
+        {visible.map((task, i) => (
+          <li className="card" key={index + i}>
+            <h2>{task.title}</h2>
+            <p>{task.description}</p>
+          </li>
+        ))}
+      </ul>
+      <button
+        onClick={() => {
+          setDirection('prev');
+          setIndex((index - 1 + tasks.length) % tasks.length);
+        }}
+      >
+        Previous
+      </button>
+      <button
+        onClick={() => {
+          setDirection('next');
+          setIndex((index + 1) % tasks.length);
+        }}
+      >
+        Next
+      </button>
     </div>
   );
    

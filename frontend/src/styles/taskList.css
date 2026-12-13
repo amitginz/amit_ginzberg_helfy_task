@@ -1,0 +1,38 @@
+.track{
+    padding: 0;
+    list-style: none;
+    display: flex;
+}
+.card{
+    box-sizing: border-box;
+    flex: 0 0 33.33%;
+    padding: 16px;
+    border: 1px solid gray;
+}
+.viewport{
+    	overflow: hidden;
+}
+
+@keyframes slideNext{
+    from{
+        transform: translateX(33.33%);
+    }
+    to{
+        transform: translateX(0%);}
+}
+
+
+@keyframes slidePrev{
+    from{
+        transform: translateX(-33.33%);
+    }
+    to{
+        transform: translateX(0%);}
+}
+
+.next{
+    animation: slideNext 0.4s ease
+}
+.prev{
+    animation: slidePrev 0.4s ease
+}
