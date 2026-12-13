@@ -1,7 +1,7 @@
 import {useState} from 'react'
 import {useEffect} from 'react'
 import {getTasks} from '../services/taskServices.js'
-
+import TaskList from '../components/TaskList.jsx' 
 function App() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -20,24 +20,6 @@ function App() {
     
     fetchTasks();
   }, []);
-    const renderTasks = () => {
-      if (loading) {
-        return <p>Loading tasks...</p>;
-      }
-      if (err) {
-        return <p>Error: {err}</p>;
-      }
-      if (tasks.length === 0) {
-        return <p>No tasks available.</p>;
-      }
-      return (
-        <ul>
-          {tasks.map((task) => (
-            <li key={task.id}>{task.title}</li>
-          ))}
-        </ul>
-      );
-    };  
   return (
     <>
       <section id="Task Manager">
@@ -47,7 +29,7 @@ function App() {
           </h1>
         </div>
       </section>
-      {renderTasks()}
+      {<TaskList tasks={tasks} loading={loading} error={err} />}
     </>
   )
 }
