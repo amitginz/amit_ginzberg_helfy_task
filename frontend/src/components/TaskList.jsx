@@ -14,7 +14,9 @@ export default function TaskList({tasks, loading, error, onDelete, onToggleCompl
   if (tasks.length === 0) {
     return <p>No tasks available.</p>;
   }
+// Calculate the visible tasks based on the current index and direction for carousel-like navigation
   const visible = Array.from({ length: 3 }, (_, i) => tasks[(index + i) % tasks.length]); 
+  // Render the task list with navigation buttons and task actions
   return (
     <div className="viewport">
       <ul className={`track ${direction}`} key={index}>
