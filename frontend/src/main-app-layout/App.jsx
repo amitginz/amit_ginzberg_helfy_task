@@ -2,6 +2,10 @@ import {useState} from 'react'
 import {useEffect} from 'react'
 import {getTasks} from '../services/taskServices.js'
 import TaskList from '../components/TaskList.jsx' 
+import {createTask} from '../services/taskServices.js'
+import {updateTask} from '../services/taskServices.js'
+import '../components/TaskForm.jsx'
+import {deleteTask,toggleTaskCompletion} from '../services/taskServices.js'
 function App() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -20,6 +24,40 @@ function App() {
     
     fetchTasks();
   }, []);
+  async function handleDeleteTask(id) {
+    try {
+      await deleteTask(id);
+      setTasks(prevTasks => prevTasks.filter(task => task.id !== id));
+    } catch (error) {
+      setError(error.message || "An error occurred while deleting the task.");
+    }
+  }
+  async function handleToggleTaskCompletion(id) {
+    try {
+      const updatedTask = await toggleTaskCompletion(id);
+      setTasks(prevTasks => prevTasks.map(task => task.id === id ? updatedTask : task));
+    } catch (error) {
+      setError(error.message || "An error occurred while toggling task completion.");
+    }
+  }   
+
+  async function handleCreate(data) {
+    try {
+      const newTask = await createTask(data);
+      setTasks(prevTasks => [...prevTasks, newTask]);
+    } catch (error) {
+      setError(error.message || "An error occurred while creating the task.");
+    }
+  }
+  async function handleUpdate(id, updatedData) {
+    try {
+      const updatedTask = await updateTask(id, updatedData);
+      setTasks(prevTasks => prevTasks.map(task => task.id === id ? updatedTask : task));
+    } catch (error) {
+      setError(error.message || "An error occurred while updating the task.");
+    }
+  } 
+
   return (
     <>
       <section id="Task Manager">
@@ -29,7 +67,7 @@ function App() {
           </h1>
         </div>
       </section>
-      {<TaskList tasks={tasks} loading={loading} error={err} />}
+      {<TaskList tasks={tasks} loading={loading} error={err} onDelete={handleDeleteTask} onToggleCompletion={handleToggleTaskCompletion} />}
     </>
   )
 }

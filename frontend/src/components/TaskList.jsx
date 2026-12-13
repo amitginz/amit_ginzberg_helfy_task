@@ -2,7 +2,7 @@
 import '../styles/taskList.css'
 import React from 'react';
 // TaskList component to display a list of tasks with loading and error handling    
-export default function TaskList({tasks, loading, error}) {
+export default function TaskList({tasks, loading, error, onDelete, onToggleCompletion}) {
     const [index, setIndex] = React.useState(0);
     const [direction, setDirection] = React.useState(0);
   if (loading) {
@@ -16,12 +16,16 @@ export default function TaskList({tasks, loading, error}) {
   }
   const visible = Array.from({ length: 3 }, (_, i) => tasks[(index + i) % tasks.length]); 
   return (
-    <div>
+    <div className="viewport">
       <ul className={`track ${direction}`} key={index}>
         {visible.map((task, i) => (
           <li className="card" key={index + i}>
             <h2>{task.title}</h2>
             <p>{task.description}</p>
+            <button onClick={() => onDelete(task.id)}>Delete</button>
+            <button onClick={() => onToggleCompletion(task.id)}>
+              {task.completed ? 'Mark as Incomplete' : 'Mark as Complete'}
+            </button>
           </li>
         ))}
       </ul>
