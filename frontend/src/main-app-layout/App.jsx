@@ -4,7 +4,7 @@ import {getTasks} from '../services/taskServices.js'
 import TaskList from '../components/TaskList.jsx' 
 import {createTask} from '../services/taskServices.js'
 import {updateTask} from '../services/taskServices.js'
-import '../components/TaskForm.jsx'
+import TaskForm from '../components/TaskForm.jsx'
 import {deleteTask,toggleTaskCompletion} from '../services/taskServices.js'
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -67,6 +67,7 @@ function App() {
           </h1>
         </div>
       </section>
+      <TaskForm onSubmit={handleCreate} />
       {<TaskList tasks={tasks} loading={loading} error={err} onDelete={handleDeleteTask} onToggleCompletion={handleToggleTaskCompletion} />}
     </>
   )
