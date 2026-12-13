@@ -1,4 +1,4 @@
-export default function TaskForm({ onSubmit }) {
+export default function TaskForm({ onSubmit, task }) {
     function handleSubmit(event) {
         event.preventDefault();
         const formData = new FormData(event.target);
