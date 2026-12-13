@@ -12,9 +12,10 @@ export default function TaskForm({ onSubmit }) {
     }
 
     return <form onSubmit={handleSubmit}>
-        <input type="text" name="title" placeholder="Task Title" required />
-        <textarea name="description" placeholder="Task Description" required />
-        <select name="priority">
+        
+        <input type="text" name="title" placeholder="Task Title" required defaultValue={task?.title}/>
+        <textarea name="description" placeholder="Task Description" defaultValue={task?.description}/>
+        <select name="priority" defaultValue={task?.priority ?? 'medium'}>
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>

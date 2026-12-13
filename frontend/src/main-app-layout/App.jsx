@@ -10,6 +10,7 @@ function App() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [err, setError] = useState(null);
+  const [editing, setEditing] = useState(null);
   useEffect(() => {
     const fetchTasks = async () => {
       try {
@@ -67,8 +68,8 @@ function App() {
           </h1>
         </div>
       </section>
-      <TaskForm onSubmit={handleCreate} />
-      {<TaskList tasks={tasks} loading={loading} error={err} onDelete={handleDeleteTask} onToggleCompletion={handleToggleTaskCompletion} />}
+      <TaskForm key={editing ? editing.id : 'new'} task={editing} onSubmit={editing ? (data) => { handleUpdate(editing.id, data); setEditing(null); } : handleCreate} />
+      {<TaskList tasks={tasks} loading={loading} error={err} onDelete={handleDeleteTask} onToggleCompletion={handleToggleTaskCompletion} onEdit={setEditing} />}
     </>
   )
 }

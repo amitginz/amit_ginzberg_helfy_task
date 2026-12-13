@@ -2,7 +2,7 @@
 import '../styles/taskList.css'
 import React from 'react';
 // TaskList component to display a list of tasks with loading and error handling    
-export default function TaskList({tasks, loading, error, onDelete, onToggleCompletion}) {
+export default function TaskList({tasks, loading, error, onDelete, onToggleCompletion, onEdit}) {
     const [index, setIndex] = React.useState(0);
     const [direction, setDirection] = React.useState(0);
   if (loading) {
@@ -26,6 +26,7 @@ export default function TaskList({tasks, loading, error, onDelete, onToggleCompl
             <button onClick={() => onToggleCompletion(task.id)}>
               {task.completed ? 'Mark as Incomplete' : 'Mark as Complete'}
             </button>
+            <button onClick={() => onEdit(task)}>Edit</button>
           </li>
         ))}
       </ul>
